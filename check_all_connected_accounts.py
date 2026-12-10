@@ -3,6 +3,7 @@ import os
 import requests
 from pathlib import Path
 from playwright.async_api import async_playwright
+from scatterspark_env import scatterspark_credentials
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -11,8 +12,9 @@ ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI
 
 def check_youtube():
     try:
+        email, password = scatterspark_credentials()
         r_auth = requests.post(f"{SUPABASE_URL}/auth/v1/token?grant_type=password",
-                               json={"email": "hum.under@gmail.com", "password": "Password2026!"},
+                               json={"email": email, "password": password},
                                headers={"apikey": ANON_KEY, "Content-Type": "application/json"}, timeout=15)
         if r_auth.status_code != 200:
             return f"🔴 Ошибка авторизации Supabase: {r_auth.status_code}"

@@ -17,15 +17,15 @@ SESSION_FILE = BASE_DIR / "session.json"
 SUPABASE_URL = "https://gsdgbuscghdygyptxthg.supabase.co"
 ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzZGdidXNjZ2hkeWd5cHR4dGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY1MDc3OTUsImV4cCI6MjA4MjA4Mzc5NX0.wLkGUFxLdHykEtQ0cIZs4Dqz1x4tXa-hx4l3fwFtb4s"
 
-EMAIL = "hum.under@gmail.com"
-PASSWORD = "Password2026!"
+from scatterspark_env import scatterspark_credentials
 
 def get_valid_session():
     """Logs in with email/password or existing session to get fresh access_token."""
     # Direct login with permanent password
     url = f"{SUPABASE_URL}/auth/v1/token?grant_type=password"
     headers = {"apikey": ANON_KEY, "Content-Type": "application/json"}
-    r = requests.post(url, json={"email": EMAIL, "password": PASSWORD}, headers=headers)
+    email, password = scatterspark_credentials()
+    r = requests.post(url, json={"email": email, "password": password}, headers=headers)
     
     if r.status_code == 200:
         data = r.json()

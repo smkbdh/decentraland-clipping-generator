@@ -49,3 +49,9 @@ node_modules/
 !projects/**/public/*.jpg
 test_frame_*.jpg
 !projects/**/public/*.jpg
+
+# Secrets and other browser profiles
+.env
+instagram_browser_profile_ai/
+instagram_browser_profile_kiraa/
+youtube_browser_profile/
